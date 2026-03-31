@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Managing Your Marketing Team in the Age of AI — The Ultimate Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #07090F;
+    --bg2: #0D1117;
+    --bg3: #111827;
+    --teal: #00D4B8;
+    --teal2: #00A896;
+    --gold: #F0C040;
+    --red: #FF4D6A;
+    --text: #E8EDF5;
+    --muted: #7A8599;
+    --border: rgba(255,255,255,0.07);
+    --card: rgba(255,255,255,0.03);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    z-index: 1000;
+    transition: width 0.1s linear;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 3px; left: 0; right: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(7,9,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--teal);
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal);
+    color: var(--bg) !important;
+    padding: 0.45rem 1.2rem;
+    border-radius: 2rem;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 2rem 4rem;
+  }
+  .hero-mesh {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 50%, rgba(0,212,184,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 90% 20%, rgba(240,192,64,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 50% 80%, rgba(255,77,106,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    max-width: 900px;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,212,184,0.1);
+    border: 1px solid rgba(0,212,184,0.25);
+    color: var(--teal);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.1rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+  }
+  .hero-eyebrow::before { content: '◆'; font-size: 0.5rem; }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--teal);
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: linear-gradient(135deg, var(--teal), var(--teal2));
+    color: var(--bg);
+    padding: 1rem 2.2rem;
+    border-radius: 3rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 0 40px rgba(0,212,184,0.3);
+  }
+  .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 50px rgba(0,212,184,0.4); }
+  .hero-cta svg { transition: transform 0.2s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 7rem 2rem; position: relative; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 0.8rem;
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  h2 em { font-style: italic; font-weight: 300; color: var(--teal); }
+  .section-intro {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 640px;
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 3.5rem;
+  }
+
+  /* fade-in animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── WHY AI ── */
+  #why { background: var(--bg2); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .why-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .why-card:hover { border-color: rgba(0,212,184,0.3); transform: translateY(-4px); }
+  .why-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .why-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .why-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+  .stat-highlight {
+    background: linear-gradient(135deg, rgba(0,212,184,0.08), rgba(0,212,184,0.02));
+    border: 1px solid rgba(0,212,184,0.2);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    text-align: center;
+  }
+  .stat-highlight .num {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--teal);
+    line-height: 1;
+    display: block;
+  }
+  .stat-highlight .desc { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+
+  /* ── TOOLS ── */
+  #tools { background: var(--bg); }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 1.5rem;
+  }
+  .tool-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .tool-card:hover { border-color: rgba(0,212,184,0.25); transform: translateY(-4px); }
+  .tool-card:hover::before { opacity: 1; }
+  .tool-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .tool-emoji {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+  .tool-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .tool-category {
+    font-size: 0.72rem;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .tool-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .tool-usecase {
+    background: rgba(0,212,184,0.05);
+    border-left: 3px solid var(--teal);
+    padding: 0.6rem 0.8rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+  .tool-usecase strong { color: var(--teal); font-weight: 600; }
+
+  /* ── RESTRUCTURE ── */
+  #restructure { background: var(--bg2); }
+  .roles-timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 3rem;
+  }
+  .roles-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--teal), var(--gold), transparent);
+  }
+  .role-item {
+    position: relative;
+    padding: 0 0 3rem 2.5rem;
+  }
+  .role-item::before {
+    content: '';
+    position: absolute;
+    left: -0.45rem;
+    top: 0.3rem;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid var(--bg2);
+    box-shadow: 0 0 12px rgba(0,212,184,0.5);
+  }
+  .role-badge {
+    display: inline-block;
+    background: rgba(0,212,184,0.1);
+    border: 1px solid rgba(0,212,184,0.2);
+    color: var(--teal);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.8rem;
+    border-radius: 2rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .role-item h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+  .role-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 620px; }
+  .role-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+  .skill-tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.75rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 2rem;
+    font-weight: 500;
+  }
+  .org-callout {
+    background: linear-gradient(135deg, rgba(240,192,64,0.06), rgba(240,192,64,0.02));
+    border: 1px solid rgba(240,192,64,0.2);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 3rem;
+  }
+  .org-callout h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .org-callout p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+
+  /* ── TIPS ── */
+  #tips { background: var(--bg); }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .tip-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    gap: 1.2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .tip-card:hover { border-color: rgba(0,212,184,0.25); transform: translateY(-3px); }
+  .tip-num {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(0,212,184,0.15);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 50px;
+    transition: color 0.3s;
+  }
+  .tip-card:hover .tip-num { color: rgba(0,212,184,0.4); }
+  .tip-content h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+  .tip-content p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+  /* ── PITFALLS ── */
+  #pitfalls { background: var(--bg2); }
+  .pitfalls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .pitfall-card {
+    background: rgba(255,77,106,0.04);
+    border: 1px solid rgba(255,77,106,0.15);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .pitfall-card:hover { border-color: rgba(255,77,106,0.35); transform: translateY(-3px); }
+  .pitfall-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+  .pitfall-icon { font-size: 1.4rem; }
+  .pitfall-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--red);
+  }
+  .pitfall-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 0.8rem; }
+  .pitfall-fix {
+    background: rgba(0,212,184,0.05);
+    border-left: 3px solid var(--teal);
+    padding: 0.6rem 0.8rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+  .pitfall-fix strong { color: var(--teal); font-weight: 600; }
+
+  /* ── FUTURE ── */
+  #future {
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .future-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 80% 50%, rgba(0,212,184,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 20% 70%, rgba(240,192,64,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .future-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .future-text h2 { margin-bottom: 1.2rem; }
+  .future-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
+  .future-predictions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .prediction {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: border-color 0.3s;
+  }
+  .prediction:hover { border-color: rgba(0,212,184,0.3); }
+  .pred-year {
+    font-family: 'Fraunces', serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--teal);
+    background: rgba(0,212,184,0.1);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2rem;
+    white-space: nowrap;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+  }
+  .prediction p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── FOOTER / NEWSLETTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 5rem 2rem 3rem;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .footer-brand .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 0.8rem;
+  }
+  .footer-brand p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; max-width: 320px; }
+  .newsletter h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .newsletter p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .newsletter-form {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .newsletter-form input {
+    flex: 1;
+    min-width: 200px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.8rem 1.2rem;
+    border-radius: 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .newsletter-form input:focus { border-color: var(--teal); }
+  .newsletter-form input::placeholder { color: var(--muted); }
+  .newsletter-form button {
+    background: linear-gradient(135deg, var(--teal), var(--teal2));
+    color: var(--bg);
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .newsletter-form button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,212,184,0.3); }
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 3rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* ── BACK TO TOP ── */
+  #back-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 48px; height: 48px;
+    background: var(--teal);
+    color: var(--bg);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s, background 0.2s;
+    z-index: 900;
+    box-shadow: 0 4px 20px rgba(0,212,184,0.35);
+  }
+  #back-top.visible { opacity: 1; transform: translateY(0); }
+  #back-top:hover { background: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0.8rem 1.2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.2rem; }
+    .future-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
+    h2 { font-size: clamp(1.8rem, 6vw, 2.8rem); }
+  }
+
+  /* divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav>
+  <div class="nav-logo">AI Marketing Guide</div>
+  <ul class="nav-links">
+    <li><a href="#why">Why AI</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#restructure">Team</a></li>
+    <li><a href="#tips">Tips</a></li>
+    <li><a href="#pitfalls">Pitfalls</a></li>
+    <li><a href="#future">Future</a></li>
+    <li><a href="#newsletter" class="nav-cta">Subscribe</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow reveal">The Ultimate Guide for Marketing Leaders</span>
+    <h1 class="reveal reveal-delay-1">Managing Your<br>Marketing Team<br>in the <em>Age of AI</em></h1>
+    <p class="hero-sub reveal reveal-delay-2">A comprehensive playbook for forward-thinking marketing leaders — covering the tools, team structures, strategies, and mindset shifts required to thrive when AI becomes your most powerful colleague.</p>
+    <a href="#why" class="hero-cta reveal reveal-delay-3">
+      Start Reading
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="hero-stats reveal reveal-delay-4">
+      <div class="stat-item">
+        <span class="stat-num">73%</span>
+        <span class="stat-label">of marketers use AI tools weekly</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">5×</span>
+        <span class="stat-label">faster content production with AI</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">$4.4T</span>
+        <span class="stat-label">projected AI value in marketing by 2030</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">tools reviewed in this guide</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY AI CHANGES EVERYTHING -->
+<section id="why">
+  <div class="container">
+    <span class="section-tag reveal">Section 01</span>
+    <h2 class="reveal">Why AI Changes <em>Everything</em><br>for Marketing Teams</h2>
+    <p class="section-intro reveal">We are not witnessing a minor productivity upgrade. AI is restructuring the fundamental economics of marketing — who does what, how fast, and at what quality ceiling.</p>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">⚡</span>
+        <h3>Speed Has Become a Competitive Moat</h3>
+        <p>Teams that leverage AI produce campaigns in days that once took months. The race is no longer about who has the best ideas alone — it's who can execute those ideas fastest. AI collapses the gap between strategy and delivery, giving small teams the output capacity of large agencies.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <span class="why-icon">🎯</span>
+        <h3>Personalization at Impossible Scale</h3>
+        <p>Pre-AI personalization meant segmenting your audience into 5–10 buckets. AI-powered personalization means tailoring every message to the individual — their behavior, timing, context, and intent. Marketing that felt like mass communication can now feel like a one-on-one conversation.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <span class="why-icon">🧠</span>
+        <h3>Data Interpretation Is No Longer Bottlenecked</h3>
+        <p>Marketers used to wait days for analysts to surface insights from campaign data. Today, AI tools interpret complex datasets in seconds, surfacing the "why" behind performance shifts and recommending next actions — freeing your team to act rather than wait.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <span class="why-icon">🔄</span>
+        <h3>Creative Iteration Has Exploded</h3>
+        <p>A copywriter used to produce 5–10 headlines for an A/B test. With AI, that same person can generate and evaluate 500. More iteration means more winning variants, higher click-through rates, and lower cost-per-acquisition across every channel.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <span class="why-icon">💡</span>
+        <h3>The Definition of "Skilled" Has Shifted</h3>
+        <p>Strategic thinking, prompt engineering, AI curation, and quality judgment are now core marketing skills. The best marketers aren't those who resist AI — they're those who can direct it with precision and elevate its outputs beyond what it could achieve alone.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <span class="why-icon">📊</span>
+        <h3>ROI Attribution Is Finally Achievable</h3>
+        <p>Multi-touch attribution has always been a marketer's nightmare. AI-powered analytics platforms are beginning to crack the code — using ML models to assign realistic credit across touchpoints, giving leaders the data confidence they need to make bold budget decisions.</p>
+      </div>
+    </div>
+
+    <div class="stat-highlight reveal">
+      <div>
+        <span class="num">87%</span>
+        <div class="desc">of CMOs say AI is their top strategic priority in the next 24 months</div>
+      </div>
+      <div>
+        <span class="num">40%</span>
+        <div class="desc">average reduction in content production costs after AI adoption</div>
+      </div>
+      <div>
+        <span class="num">3.5×</span>
+        <div class="desc">higher campaign ROI reported by AI-first marketing teams</div>
+      </div>
+      <div>
+        <span class="num">2026</span>
+        <div class="desc">the year most analysts predict AI will handle 50%+ of routine marketing tasks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="container">
+    <span class="section-tag reveal">Section 02</span>
+    <h2 class="reveal">Top AI Tools for<br><em>Marketing Teams</em></h2>
+    <p class="section-intro reveal">Not every AI tool is worth the subscription. Here are the ones that have proven their ROI across real marketing teams — what they do, and exactly when to deploy them.</p>
+
+    <div class="tools-grid">
+      <div class="tool-card reveal">
+        <div class="tool-header">
+          <div class="tool-emoji">🤖</div>
+          <div>
+            <div class="tool-name">ChatGPT / GPT-4o</div>
+            <div class="tool-category">Generative AI · Copywriting · Strategy</div>
+          </div>
+        </div>
+        <p class="tool-desc">The Swiss army knife of AI marketing tools. From drafting campaign briefs and writing long-form content to brainstorming positioning angles and simulating customer personas, GPT-4o remains the most versatile tool in any marketer's stack.</p>
+        <div class="tool-usecase"><strong>Best use case:</strong> First-draft everything — blog posts, ad copy, email sequences, social calendars — then refine with a human editor.</div>
+      </div>
+
+      <div class="tool-card reveal reveal-delay-1">
+        <div class="tool-header">
+          <div class="tool-emoji">✍️</div>
+          <div>
+            <div class="tool-name">Jasper AI</div>
+            <div class="tool-category">Content Creation · Brand Voice</div>
+          </div>
+        </div>
+        <p class="tool-desc">Built specifically for marketing teams, Jasper lets you train it on your brand voice, tone guidelines, and style docs. It produces on-brand content at scale with less editing than generic AI tools — and integrates with your CMS and workflow tools.</p>
+        <div class="tool-usecase"><strong>Best use case:</strong> Scaling blog content, product descriptions, and landing page copy across large e-commerce or SaaS operations.</div>
+      </div>
+
+      <div class="tool-card reveal reveal-delay-2">
+        <div class="tool-header">
+          <div class="tool-emoji">🎨</div>
+          <div>
+            <div class="tool-name">Midjourney</div>
+            <div class="tool-category">Visual AI · Creative Assets</div>
+          </div>
+        </div>
+        <p class="tool-desc">The gold standard for AI image generation. Midjourney produces photorealistic and artistic visuals that would cost thousands in stock photography or custom illustration. Teams use it for ad creatives, social media imagery, concept boards, and campaign mood setting.</p>
+        <div class="tool-usecase"><strong>Best use case:</strong> Rapid creative concepting for ad campaigns and generating unique social imagery that stands out in a sea of stock photos.</div>
+      </div>
+
+      <div class="tool-card reveal reveal-delay-3">
+        <div class="tool-header">
+          <div class="tool-emoji">🏷️</div>
+          <div>
+            <div class="tool-name">HubSpot AI</div>
+            <div class="tool-category">CRM · Automation · Analytics</div>
+          </div>
+        </div>
+        <p class="tool-desc">HubSpot's AI features are woven throughout its CRM and marketing platform — from AI-generated email subject lines and blog posts to predictive lead scoring, smart content personalization, and automated campaign optimization recommendations.</p>
+        <div class="tool-usecase"><strong>Best use case:</strong> Personalizing nurture sequences at scale and using AI lead scoring to focus your team's time on high-intent prospects.</div>
+      </div>
+
+      <div class="tool-card reveal">
+        <div class="tool-header">
+          <div class="tool-emoji">🖌️</div>
+          <div>
+            <div class="tool-name">Canva AI (Magic Studio)</div>
+            <div class="tool-category">Design · Visual Content · Branding</div>
+          </div>
+        </div>
+        <p class="tool-desc">Canva's Magic Studio brings AI-powered design to non-designers. Magic Write generates copy, Magic Design creates complete visual layouts from a prompt, and Magic Edit lets you modify images with text instructions. Your entire team can produce professional assets without a designer on standby.</p>
+        <div class="tool-usecase"><strong>Best use case:</strong> Empowering content and social teams to self-serve design assets without creating brand inconsistency.</div>
+      </div>
+
+      <div class="tool-card reveal reveal-delay-1">
+        <div class="tool-header">
+          <div class="tool-emoji">📈</div>
+          <div>
+            <div class="tool-name">Surfer SEO</div>
+            <div class="tool-category">SEO · Content Optimization</div>
+          </div>
+        </div>
+        <p class="tool-desc">Surfer uses AI to analyze the top-ranking pages for any keyword and generates detailed content briefs — covering word count, semantic keywords, headings, and competitive gaps. Writers produce content that's both human-quality and algorithmically optimized from the first draft.</p>
+        <div class="tool-usecase"><strong>Best use case:</strong> Building topical authority by producing high-volume, well-optimized SEO content that ranks without the guesswork.</div>
+      </div>
+
+      <div class="tool-card reveal reveal-delay-2">
+        <div class="tool-header">
+          <div class="tool-emoji">📝</div>
+          <div>
+            <div class="tool-name">Notion AI</div>
+            <div class="tool-category">Productivity · Documentation · Planning</div>
+          </div>
+        </div>
+        <p class="tool-desc">Notion AI transforms your team's knowledge base into an active collaborator. Summarize meeting notes, generate campaign briefs from bullet points, draft strategy documents, and have AI answer questions by searching your existing Notion workspace — all without leaving your workflow.</p>
+        <div class="tool-usecase"><strong>Best use case:</strong> Eliminating documentation bottlenecks and helping new team members get up to speed by querying your institutional knowledge.</div>
+      </div>
+
+      <div class="tool-card reveal reveal-delay-3">
+        <div class="tool-header">
+          <div class="tool-emoji">💬</div>
+          <div>
+            <div class="tool-name">Copy.ai</div>
+            <div class="tool-category">Copywriting · GTM Workflows</div>
+          </div>
+        </div>
+        <p class="tool-desc">Copy.ai has evolved beyond simple copy generation into full GTM workflow automation. It chains multiple AI steps — market research, persona building, messaging frameworks, content creation — into reusable pipelines. Ideal for teams that repeatedly execute similar go-to-market motions.</p>
+        <div class="tool-usecase"><strong>Best use case:</strong> Systematizing product launch workflows, competitive analysis, and persona-specific messaging at scale.</div>
+      </div>
+
+      <div class="tool-card reveal">
+        <div class="tool-header">
+          <div class="tool-emoji">📅</div>
+          <div>
+            <div class="tool-name">Hootsuite AI (OwlyWriter)</div>
+            <div class="tool-category">Social Media · Scheduling · Analytics</div>
+          </div>
+        </div>
+        <p class="tool-desc">Hootsuite's OwlyWriter generates platform-native social content — understanding the nuances of LinkedIn versus Instagram versus X. Combined with AI-powered best-time-to-post recommendations and performance analysis, it takes most of the guesswork out of social media management.</p>
+        <div class="tool-usecase"><strong>Best use case:</strong> Managing multi-platform social presence for brands with high posting frequency and lean social teams.</div>
+      </div>
+
+      <div class="tool-card reveal reveal-delay-1">
+        <div class="tool-header">
+          <div class="tool-emoji">📊</div>
+          <div>
+            <div class="tool-name">Google Analytics 4 + AI</div>
+            <div class="tool-category">Analytics · Attribution · Insights</div>
+          </div>
+        </div>
+        <p class="tool-desc">GA4's AI-powered features include predictive audiences (users likely to convert or churn), anomaly detection, automated insights that surface unexpected data patterns, and natural language queries via the AI assistant. It turns raw data into strategic signals without requiring a data science background.</p>
+        <div class="tool-usecase"><strong>Best use case:</strong> Building predictive remarketing audiences and receiving proactive alerts when campaign performance deviates unexpectedly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESTRUCTURE YOUR TEAM -->
+<section id="restructure">
+  <div class="container">
+    <span class="section-tag reveal">Section 03</span>
+    <h2 class="reveal">How to Restructure<br>Your Team <em>for AI</em></h2>
+    <p class="section-intro reveal">The teams that will win aren't those that hire more people — they're the ones that redesign roles so humans focus on what only humans can do. Here's how to build your AI-era marketing org.</p>
+
+    <div class="roles-timeline">
+      <div class="role-item reveal">
+        <div class="role-badge">New Role</div>
+        <h3>AI Content Strategist</h3>
+        <p>This role did not exist three years ago. The AI Content Strategist owns the prompt library, trains the team on effective AI use, curates and quality-checks AI output, and continuously improves your AI content pipeline. Think of them as a content director and AI engineer in one — the person who makes your entire content operation 5× more efficient.</p>
+        <div class="role-skills">
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">Content Strategy</span>
+          <span class="skill-tag">Quality Curation</span>
+          <span class="skill-tag">AI Tool Evaluation</span>
+          <span class="skill-tag">Editorial Judgment</span>
+        </div>
+      </div>
+
+      <div class="role-item reveal reveal-delay-1">
+        <div class="role-badge">Evolved Role</div>
+        <h3>Marketing Data Interpreter</h3>
+        <p>Traditional data analysts are becoming AI-augmented insight generators. Where analysts once spent 80% of their time cleaning and querying data, AI tools now handle that — freeing this evolved role to focus entirely on interpreting signals, building strategic narratives from data, and translating insights into campaign decisions in real time.</p>
+        <div class="role-skills">
+          <span class="skill-tag">AI Analytics Platforms</span>
+          <span class="skill-tag">Insight Storytelling</span>
+          <span class="skill-tag">Experimentation Design</span>
+          <span class="skill-tag">Predictive Modeling</span>
+        </div>
+      </div>
+
+      <div class="role-item reveal reveal-delay-2">
+        <div class="role-badge">Evolved Role</div>
+        <h3>Creative Director (AI-Native)</h3>
+        <p>The creative director's job has shifted from doing to directing. Rather than producing assets, they now direct AI — writing visual briefs for Midjourney, orchestrating multi-tool creative workflows, and applying human taste and brand judgment to AI-generated raw material. The bar for what "good" looks like has risen dramatically; creative directors now curate from abundance rather than produce from scarcity.</p>
+        <div class="role-skills">
+          <span class="skill-tag">Visual AI Direction</span>
+          <span class="skill-tag">Brand Guardianship</span>
+          <span class="skill-tag">Creative QA</span>
+          <span class="skill-tag">Taste & Curation</span>
+        </div>
+      </div>
+
+      <div class="role-item reveal reveal-delay-3">
+        <div class="role-badge">New Role</div>
+        <h3>AI Ethics & Brand Safety Lead</h3>
+        <p>As AI-generated content scales, so does the risk of misinformation, bias, legal exposure, and brand reputation damage. This role — increasingly critical at enterprise scale — owns the AI governance framework: reviewing AI output for accuracy, setting guidelines for what AI can and cannot produce, and ensuring compliance with emerging AI content regulations.</p>
+        <div class="role-skills">
+          <span class="skill-tag">AI Governance</span>
+          <span class="skill-tag">Legal Awareness</span>
+          <span class="skill-tag">Brand Risk Assessment</span>
+          <span class="skill-tag">Content Policy</span>
+        </div>
+      </div>
+
+      <div class="role-item reveal">
+        <div class="role-badge">Retained Role</div>
+        <h3>Human Strategist (More Valuable Than Ever)</h3>
+        <p>Here's the paradox: as AI absorbs execution, human strategic judgment becomes more valuable, not less. The marketer who can deeply understand customer psychology, navigate organizational politics, build authentic brand narratives, and make nuanced judgment calls in ambiguous situations is irreplaceable. AI amplifies this person's impact — it doesn't replace them.</p>
+        <div class="role-skills">
+          <span class="skill-tag">Customer Empathy</span>
+          <span class="skill-tag">Strategic Vision</span>
+          <span class="skill-tag">Stakeholder Management</span>
+          <span class="skill-tag">Narrative Thinking</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="org-callout reveal">
+      <h3>⚠️ The Hybrid Team Principle</h3>
+      <p>The most effective AI-era marketing teams aren't fully automated or fully human — they're intentionally hybrid. Design your org chart so that AI handles the high-volume, repetitive, and data-intensive tasks, while humans own strategy, judgment, relationships, and quality control. Every team member should be able to articulate which parts of their role AI helps with, and which parts are uniquely human. If they can't, the team structure needs work.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="container">
+    <span class="section-tag reveal">Section 04</span>
+    <h2 class="reveal">Proven Tips for Leading an<br><em>AI-Powered</em> Marketing Team</h2>
+    <p class="section-intro reveal">Leadership in the AI era requires a different operating system. These aren't soft suggestions — they're the practices that separate teams thriving with AI from those being disrupted by it.</p>
+
+    <div class="tips-grid">
+      <div class="tip-card reveal">
+        <div class="tip-num">01</div>
+        <div class="tip-content">
+          <h3>Build a Shared Prompt Library</h3>
+          <p>Your best AI outputs come from your best prompts. Create a shared, searchable library of high-performing prompts for each content type — blog posts, ad copy, email subject lines, social captions. Treat it like institutional knowledge: maintain it, improve it, and onboard every new hire with it. The team that shares prompts compounds its AI advantage daily.</p>
+        </div>
+      </div>
+
+      <div class="tip-card reveal reveal-delay-1">
+        <div class="tip-num">02</div>
+        <div class="tip-content">
+          <h3>Set an "AI-First" Default, Not "AI-Only"</h3>
+          <p>Establish a cultural norm: before starting any content task, the first step is always an AI draft. This removes blank-page paralysis, dramatically reduces time-to-first-draft, and ensures AI is a standard part of your workflow rather than an optional extra. The human then elevates the draft — but starting from zero is no longer the default.</p>
+        </div>
+      </div>
+
+      <div class="tip-card reveal reveal-delay-2">
+        <div class="tip-num">03</div>
+        <div class="tip-content">
+          <h3>Run Weekly AI Tool Standups</h3>
+          <p>The AI tool landscape changes faster than any industry in history. New capabilities launch weekly. Dedicate 15 minutes each week for team members to share new prompting techniques, tool discoveries, or workflow improvements they've found. This keeps your team at the frontier rather than lagging behind competitors who are iterating faster.</p>
+        </div>
+      </div>
+
+      <div class="tip-card reveal reveal-delay-3">
+        <div class="tip-num">04</div>
+        <div class="tip-content">
+          <h3>Measure AI ROI, Not Just Output</h3>
+          <p>It's tempting to measure AI success in volume — "we produced 3× more content." But the real metric is ROI: did that content generate more leads, higher conversion rates, and better customer retention? Tie AI adoption to business outcomes from day one. This also helps you justify AI tool budgets to leadership with concrete numbers.</p>
+        </div>
+      </div>
+
+      <div class="tip-card reveal">
+        <div class="tip-num">05</div>
+        <div class="tip-content">
+          <h3>Invest in AI Literacy Across Every Role</h3>
+          <p>AI upskilling shouldn't be limited to your "tech-savvy" team members. Every marketer — from brand managers to event coordinators — should understand what AI can do, how to prompt it effectively, and how to evaluate its output. Uneven AI literacy creates internal friction and leaves productivity gains on the table. Budget for training, not just tools.</p>
+        </div>
+      </div>
+
+      <div class="tip-card reveal reveal-delay-1">
+        <div class="tip-num">06</div>
+        <div class="tip-content">
+          <h3>Design AI Into Your Editorial Calendar</h3>
+          <p>Don't treat AI as a reactive rescue tool for when you're behind schedule. Instead, build AI production stages directly into your editorial and campaign calendar. Assign specific AI-generation windows, human review stages, and publishing checkpoints. When AI is planned rather than improvised, your team produces consistently higher-quality output under less stress.</p>
+        </div>
+      </div>
+
+      <div class="tip-card reveal reveal-delay-2">
+        <div class="tip-num">07</div>
+        <div class="tip-content">
+          <h3>Protect What Makes You Human</h3>
+          <p>AI can write in your brand's general tone, but it cannot replicate your company's authentic stories, genuine customer relationships, or the creative leaps that come from deep human understanding of your audience. Deliberately protect time for original thinking, customer conversations, and creative exploration. These inputs feed the AI — remove them and your output becomes generic.</p>
+        </div>
+      </div>
+
+      <div class="tip-card reveal reveal-delay-3">
+        <div class="tip-num">08</div>
+        <div class="tip-content">
+          <h3>Create a Clear AI Disclosure Policy</h3>
+          <p>Audiences and regulators are increasingly sensitive to undisclosed AI content. Get ahead of this by establishing a transparent, written policy for when your team discloses AI use — in PR, thought leadership, customer communications, and advertising. Proactive transparency builds trust; being caught without a policy damages it.</p>
+        </div>
+      </div>
+
+      <div class="tip-card reveal">
+        <div class="tip-num">09</div>
+        <div class="tip-content">
+          <h3>Use AI to Scale Personalization, Not Just Volume</h3>
+          <p>The biggest missed opportunity in AI-assisted marketing is using it purely for volume. AI's true superpower is enabling mass personalization — tailoring messaging to micro-segments, behavioral triggers, and individual customer journeys. Audit your current campaigns: where is generic messaging hurting conversion? AI can fix that at scale.</p>
+        </div>
+      </div>
+
+      <div class="tip-card reveal reveal-delay-1">
+        <div class="tip-num">10</div>
+        <div class="tip-content">
+          <h3>Run AI Experiments, Not Just Implementations</h3>
+          <p>Treat every new AI tool or workflow as an experiment with a hypothesis and measurable outcome. "If we use AI-generated subject lines, our email open rates will improve by 15%." Document results. Some AI applications will exceed expectations; others will underperform. Systematic experimentation builds an evidence base that makes future AI decisions faster and more confident.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PITFALLS -->
+<section id="pitfalls">
+  <div class="container">
+    <span class="section-tag reveal">Section 05</span>
+    <h2 class="reveal">Common Pitfalls<br>& How to <em>Avoid Them</em></h2>
+    <p class="section-intro reveal">Most AI marketing failures aren't caused by the technology. They're caused by predictable leadership and process mistakes. Here's what to watch for.</p>
+
+    <div class="pitfalls-grid">
+      <div class="pitfall-card reveal">
+        <div class="pitfall-header">
+          <span class="pitfall-icon">⚠️</span>
+          <h3>Publishing AI Content Without Human Review</h3>
+        </div>
+        <p>AI models hallucinate, produce factual errors, and can generate subtly off-brand messaging. Teams under pressure to publish at volume skip the review step — and the results range from embarrassing to legally problematic.</p>
+        <div class="pitfall-fix"><strong>Fix:</strong> Establish a non-negotiable human review gate before any AI content goes live. Build this into your publishing workflow, not as an afterthought.</div>
+      </div>
+
+      <div class="pitfall-card reveal reveal-delay-1">
+        <div class="pitfall-header">
+          <span class="pitfall-icon">🔒</span>
+          <h3>Feeding Sensitive Data Into Consumer AI Tools</h3>
+        </div>
+        <p>Marketers routinely paste customer data, unreleased campaign strategy, and proprietary research into free AI tools. Most consumer AI products use submitted data for model training. This is a serious data privacy and competitive intelligence risk.</p>
+        icallyFix
+        <div class="pitfall-fix"><strong>Fix:</strong> Establish a clear policy on what data can and cannot be entered into AI tools. Consider enterprise AI products with explicit data privacy guarantees for sensitive work.</div>
+      </div>
+
+      <div class="pitfall-card reveal reveal-delay-2">
+        <div class="pitfall-header">
+          <span class="pitfall-icon">🎭</span>
+          <h3>Losing Your Brand Voice in AI Output</h3>
+        </div>
+        <p>AI-generated content, when not properly directed, converges toward a generic, pleasant, but characterless voice. Over time, an over-reliance on undirected AI homogenizes your brand's tone until it sounds like every other company in your space.</p>
+        <div class="pitfall-fix"><strong>Fix:</strong> Develop a detailed brand voice document and embed it in every AI prompt. Regularly audit published content for voice drift and recalibrate your prompts accordingly.</div>
+      </div>
+
+      <div class="pitfall-card reveal reveal-delay-3">
+        <div class="pitfall-header">
+          <span class="pitfall-icon">📉</span>
+          <h3>Measuring AI Success by Volume Alone</h3>
+        </div>
+        <p>Publishing 10× more content is not a success if 10× more content generates the same leads. Teams get seduced by the sheer output AI enables — and forget to measure whether that output is actually moving business metrics.</p>
+        <div class="pitfall-fix"><strong>Fix:</strong> Set quality and performance benchmarks before scaling AI content. Track conversion rates, engagement depth, and lead quality — not just page count or post frequency.</div>
+      </div>
+
+      <div class="pitfall-card reveal">
+        <div class="pitfall-header">
+          <span class="pitfall-icon">👥</span>
+          <h3>Ignoring Team Anxiety Around AI</h3>
+        </div>
+        <p>When leadership rolls out AI tools without transparent communication, team members fear for their jobs. This produces resistance, low adoption, and the quiet sabotage of AI initiatives. The best AI tool is useless if your team won't use it.</p>
+        <div class="pitfall-fix"><strong>Fix:</strong> Have direct, honest conversations about how AI changes roles — not eliminates them. Involve team members in AI tool evaluation and celebrate AI-powered wins collectively.</div>
+      </div>
+
+      <div class="pitfall-card reveal reveal-delay-1">
+        <div class="pitfall-header">
+          <span class="pitfall-icon">🔧</span>
+          <h3>Tool Overload Without Clear Ownership</h3>
+        </div>
+        <p>Enthusiastic AI adoption often results in 12 different tools being used inconsistently across the team, with no shared standards, duplicated subscriptions, and no one accountable for any tool's outcomes.</p>
+        <div class="pitfall-fix"><strong>Fix:</strong> Designate an AI Tool Owner for each platform in your stack. Conduct quarterly audits of what's being used, what's producing results, and what should be cut.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FUTURE -->
+<section id="future">
+  <div class="future-bg"></div>
+  <div class="container" style="position:relative;">
+    <span class="section-tag reveal">Section 06</span>
+    <div class="future-grid">
+      <div class="future-text reveal">
+        <h2>The Future of<br>Marketing <em>Teams</em></h2>
+        <p>The marketer of 2030 will look almost unrecognizable compared to 2020. Not because human creativity will be less valuable — but because the leverage available to each human will have multiplied beyond what we can fully comprehend today.</p>
+        <p>Teams will shrink in headcount but expand in output. The competitive differentiators will be taste, strategic vision, customer intimacy, and the ability to orchestrate increasingly powerful AI systems toward creative and commercial goals.</p>
+        <p>The organizations that thrive will be those that start building these capabilities now — not after the transition is complete. The gap between AI-native marketing teams and laggards is already widening at an accelerating rate.</p>
+        <p>The question isn't whether AI will transform your marketing team. It already has. The only question is whether you're leading that transformation or reacting to it.</p>
+      </div>
+      <div class="future-predictions reveal reveal-delay-1">
+        <div class="prediction">
+          <span class="pred-year">2025–26</span>
+          <p>AI agents handle end-to-end campaign execution — from brief to creative to media buying — with human oversight only at key decision gates.</p>
+        </div>
+        <div class="prediction">
+          <span class="pred-year">2026–27</span>
+          <p>Real-time hyper-personalization becomes standard: every website visitor sees a dynamically generated version of your site tailored to their context and history.</p>
+        </div>
+        <div class="prediction">
+          <span class="pred-year">2027–28</span>
+          <p>AI-generated video becomes indistinguishable from produced content, collapsing the cost of video marketing by 90% and democratizing premium production quality.</p>
+        </div>
+        <div class="prediction">
+          <span class="pred-year">2028–30</span>
+          <p>Marketing teams of 5 outperform today's teams of 50. The leverage ratio of AI-amplified marketers reaches a level that fundamentally restructures the agency and in-house marketing model.</p>
+        </div>
+        <div class="prediction">
+          <span class="pred-year">Beyond 2030</span>
+          <p>The surviving marketing function is radically smaller, radically more strategic, and producing outcomes that current teams could not achieve regardless of headcount.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / NEWSLETTER -->
+<footer id="newsletter">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo">AI Marketing Guide</span>
+      <p>The most comprehensive resource for marketing leaders navigating the AI transformation. Updated regularly as the landscape evolves.</p>
+    </div>
+    <div class="newsletter reveal">
+      <h3>Stay Ahead of the Curve</h3>
+      <p>Get weekly updates on new AI tools, team strategies, and marketing insights delivered directly to your inbox.</p>
+      <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit">Subscribe →</button>
+      </form>
+      <p id="subscribe-msg" style="color:var(--teal);font-size:0.85rem;margin-top:0.6rem;display:none;">Thanks! You're on the list.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AI Marketing Guide. All rights reserved.</span>
+    <span>Built for forward-thinking marketing leaders.</span>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+  // Progress bar
+  const bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const total = document.body.scrollHeight - window.innerHeight;
+    bar.style.width = (window.scrollY / total * 100) + '%';
+    document.getElementById('back-top').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Trigger hero reveals immediately
+  setTimeout(() => {
+    document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
+  }, 100);
+
+  // Newsletter
+  function handleSubscribe(e) {
+    e.preventDefault();
+    document.getElementById('subscribe-msg').style.display = 'block';
+    e.target.reset();
+  }
+</script>
+</body>
+</html>
